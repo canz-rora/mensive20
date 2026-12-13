@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Galaksi Kita 🌙</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"Comic Sans MS","Chalkboard SE",ui-rounded,system-ui,sans-serif;color:#fff;background:#14103a;text-align:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+body.lock{overflow:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:linear-gradient(#0d0a2b,#2b1b5e 60%,#6b3a7d)}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px 20px}
+.hide{display:none!important}
+h1{font-size:2.6rem;text-shadow:0 0 12px #ff9fd0,0 0 32px #ff5fb0}
+h2{font-size:1.6rem;text-shadow:0 0 14px #b79bff}
+button{font-family:inherit;font-size:1rem;font-weight:bold;border:0;border-radius:18px;padding:13px 26px;cursor:pointer;color:#2b1b5e;background:linear-gradient(90deg,#ffb7dd,#c9b6ff,#a8ecff);background-size:200%;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.glass{background:#ffffff18;border:1px solid #ffffff40;border-radius:28px;padding:28px 22px;width:min(90vw,360px);backdrop-filter:blur(8px)}
+#alert{position:fixed;inset:0;z-index:10;background:#0d0a2bf2;display:flex;align-items:center;justify-content:center}
+#alert .glass{display:flex;flex-direction:column;gap:16px;align-items:center;animation:shake .5s 3}
+@keyframes shake{25%{translate:-9px}75%{translate:9px}}
+.bar{width:100%;height:18px;border-radius:20px;background:#0006;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ff7ebc;transition:width .25s}
+.moon{width:170px;height:170px;border-radius:50%;background:#fff1b8;box-shadow:0 0 60px #ffe58a;position:relative;animation:bob 4s ease-in-out infinite;cursor:pointer}
+.moon span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#7a5a20}
+.moon::before,.moon::after{content:"";position:absolute;top:100px;width:28px;height:16px;border-radius:50%;background:#ff9fb8aa;left:26px}
+.moon::after{left:auto;right:26px}
+@keyframes bob{50%{transform:translateY(-16px) rotate(6deg)}}
+.down{animation:bob 1.6s infinite}
+.grid{display:grid;grid-template-columns:repeat(3,92px);gap:10px}
+.tile{height:92px;font-size:2.5rem;border-radius:20px;background:#ffffff22;border:2px solid #ffffff55;animation:none;transition:transform .3s,background .3s;color:transparent;text-shadow:none;padding:0}
+.tile::before{content:"⭐";color:#fff;font-size:1.6rem}
+.tile.open{transform:rotateY(360deg);background:#ffd3ea;color:#000}
+.tile.open::before{content:none}
+#hold{width:190px;height:190px;border-radius:50%;font-size:5rem;touch-action:none;animation:none;background:conic-gradient(#ff6fb5 var(--p,0%),#ffffff25 0)}
+#const{width:min(86vw,340px);overflow:visible}
+#const path{fill:none;stroke:#ffd9ec;stroke-width:1.2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 4s}
+#const circle{fill:#fff;filter:drop-shadow(0 0 5px #ff9fd0);animation:twinkle 1.5s infinite alternate}
+@keyframes twinkle{to{opacity:.35}}
+#const.on path{stroke-dashoffset:0}
+#gift{font-size:8rem;cursor:pointer;display:inline-block;animation:jiggle 1.4s infinite}
+@keyframes jiggle{10%,30%{rotate:-10deg}20%,40%{rotate:10deg}50%{rotate:0deg}}
+#letter{white-space:pre-line;line-height:1.8;animation:grow .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes grow{from{scale:0;rotate:-20deg}}
+.spark{position:fixed;pointer-events:none;z-index:20;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+#music{position:fixed;top:12px;right:12px;z-index:9;padding:9px 13px}
+</style>
+</head>
+<body class="lock">
+<canvas id="sky"></canvas>
+<button id="music" class="hide">🔊</button>
+
+<div id="alert">
+  <div class="glass">
+    <div style="font-size:4rem">🚨</div>
+    <h2 id="title">PERINGATAN!</h2>
+    <p id="msg">Terdeteksi "Virus Bucin" di HP kamu!</p>
+    <div class="bar hide" id="bar"><i id="fill"></i></div>
+    <button id="fix">Hapus virus 🧹</button>
+  </div>
+</div>
+
+<section>
+  <h1>Happy Mensive 20<br>🌙✨</h1>
+  <div class="moon" id="moon"><span>◕ ‿ ◕</span></div>
+  <p id="say">pencet bulannya dong</p>
+  <p class="down">⬇️ scroll pelan-pelan</p>
+</section>
+
+<section>
+  <h2>Cari pasangannya 🔍</h2>
+  <p>Kayak aku yang udah nemu kamu</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="hide" id="s3">
+  <h2>Isi cintamu ke aku 💖</h2>
+  <p id="pct">tahan hatinya sampai penuh</p>
+  <button id="hold">💖</button>
+</section>
+
+<section class="hide" id="s4">
+  <h2>Rasi bintang kita 🌌</h2>
+  <svg id="const" viewBox="0 0 200 180"></svg>
+  <p>Dari sekian banyak bintang,<br>aku tetap milih kamu.</p>
+  <button id="toGift">Terakhirr deh</button>
+</section>
+
+<section class="hide" id="s5">
+  <h2 id="giftTitle">Ketuk hatinya 3 kali</h2>
+  <div id="gift">💖</div>
+  <div class="glass hide" id="letter"></div>
+</section>
+
+<script>
+// ===== GANTI BAGIAN INI =====
+const LAGU = "lagu.mp3";
+const SURAT = `for sastul
+
+Happy mensive ke 20 sayangg
+20 bulan telah kita lewati bersama
+kadang kita bercanda, berteori, bertengkar,
+bersange, bahagia, tertawa, sedih,
+kita selalu bersama dan bertahan sampai
+saat ini, makasihh yaa sayangg
+dan satu lagi, setelah 20 bulan kita bentar
+lagi ketemu dan first date aku udah
+gak sabar banget pengen ketemu kamu terus
+date sama kamu, yok kita tunggu hari hari
+sampai waktunya meet. I love youu sayangg
+`;
+// ============================
+
+const $ = id => document.getElementById(id);
+
+// langit berbintang + bintang jatuh
+const c = $("sky"), g = c.getContext("2d");
+let W, H, stars, shoot;
+function resize() {
+  W = c.width = innerWidth; H = c.height = innerHeight;
+  stars = Array.from({length:130}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.7+.3, p:Math.random()*7}));
+}
+addEventListener("resize", resize); resize();
+(function draw(t) {
+  g.clearRect(0,0,W,H);
+  g.fillStyle = "#fff";
+  stars.forEach(s => {
+    g.globalAlpha = .55 + .45*Math.sin(t/600 + s.p);
+    g.beginPath(); g.arc(s.x,s.y,s.r,0,7); g.fill();
+  });
+  g.globalAlpha = 1;
+  if (!shoot && Math.random() < .01) shoot = {x:Math.random()*W, y:Math.random()*H*.4};
+  if (shoot) {
+    g.strokeStyle = "#ffd9ec"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(shoot.x,shoot.y); g.lineTo(shoot.x-45,shoot.y-22); g.stroke();
+    shoot.x += 9; shoot.y += 4.5;
+    if (shoot.x > W+50) shoot = null;
+  }
+  requestAnimationFrame(draw);
+})(0);
+
+function burst(x, y, n=20) {
+  for (let i=0;i<n;i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = ["💗","⭐","✨","🌸","💫"][i%5];
+    s.style.cssText = `left:${x}px;top:${y}px;--x:${(Math.random()-.5)*300}px;--y:${(Math.random()-.5)*300}px`;
+    s.onanimationend = () => s.remove();
+    document.body.appendChild(s);
+  }
+}
+function open_(id) {
+  $(id).classList.remove("hide");
+  setTimeout(() => $(id).scrollIntoView(), 700);
+}
+
+// musik: lagu.mp3, cadangan melodi bawaan
+const audio = new Audio(LAGU); audio.loop = true;
+let ctx, muted = false;
+function music() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume();
+  audio.play().catch(() => {
+    const n = [392,494,587,740,587,494,440,554,659,831,659,554]; let i = 0;
+    setInterval(() => {
+      if (muted) return;
+      const o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime;
+      o.type = "triangle"; o.frequency.value = n[i++ % n.length];
+      v.gain.setValueAtTime(.1,t); v.gain.exponentialRampToValueAtTime(.001,t+.9);
+      o.connect(v).connect(ctx.destination); o.start(t); o.stop(t+.9);
+    }, 380);
+  });
+  $("music").classList.remove("hide");
+}
+$("music").onclick = () => { muted = !muted; audio.muted = muted; $("music").textContent = muted ? "🔇" : "🔊"; };
+
+// prank virus
+let done = false;
+$("fix").onclick = () => {
+  if (done) { music(); $("alert").remove(); document.body.classList.remove("lock"); return; }
+  $("fix").classList.add("hide"); $("bar").classList.remove("hide");
+  let p = 0;
+  const t = setInterval(() => {
+    p = Math.min(p + 7, 99);
+    $("fill").style.width = p + "%";
+    $("msg").textContent = "Menghapus virus... " + p + "%";
+    if (p === 99) {
+      clearInterval(t);
+      setTimeout(() => {
+        done = true;
+        $("title").textContent = "GAGAL 💘";
+        $("msg").textContent = "Virusnya udah nyebar ke hati. Obatnya cuma satu: pacar kamu.";
+        $("fix").textContent = "Yaudah, terima 🙈";
+        $("fix").classList.remove("hide");
+      }, 1400);
+    }
+  }, 180);
+};
+
+// bulan
+const kata = ["hehe geli 🤭","kamu lucu deh","aku kangen","udah makan belum?","sayang kamu 💗"];
+let k = 0;
+$("moon").onclick = e => { $("say").textContent = kata[k++ % kata.length]; burst(e.clientX,e.clientY,8); };
+
+// game cocokkan
+const icons = ["🐰","🧸","🍓","🐱","🌷","🍰"];
+const deck = [...icons,...icons].sort(() => Math.random()-.5);
+let first = null, wait = false, pairs = 0;
+deck.forEach(icon => {
+  const b = document.createElement("button");
+  b.className = "tile"; b.textContent = icon;
+  b.onclick = e => {
+    if (wait || b.classList.contains("open")) return;
+    b.classList.add("open");
+    if (!first) { first = b; return; }
+    if (first.textContent === icon) {
+      first = null; burst(e.clientX,e.clientY,8);
+      if (++pairs === icons.length) open_("s3");
+    } else {
+      wait = true;
+      setTimeout(() => { b.classList.remove("open"); first.classList.remove("open"); first = null; wait = false; }, 800);
+    }
+  };
+  $("grid").appendChild(b);
+});
+
+// tahan hati
+let p = 0, holding;
+const hold = $("hold");
+function stop() { clearInterval(holding); }
+hold.onpointerdown = e => {
+  e.preventDefault(); stop();
+  if (p >= 100) return;
+  holding = setInterval(() => {
+    p += 2;
+    hold.style.setProperty("--p", p + "%");
+    $("pct").textContent = p + "%";
+    if (p >= 100) {
+      stop();
+      $("pct").textContent = "Penuh! Cintaku buat kamu 💗";
+      const r = hold.getBoundingClientRect();
+      burst(r.x + r.width/2, r.y + r.height/2, 30);
+      open_("s4");
+      setTimeout(() => $("const").classList.add("on"), 1200);
+    }
+  }, 60);
+};
+["pointerup","pointerleave","pointercancel"].forEach(ev => hold.addEventListener(ev, stop));
+hold.oncontextmenu = e => e.preventDefault();
+
+// rasi bintang bentuk hati
+const pts = [[100,55],[128,25],[170,30],[188,70],[160,115],[100,165],[40,115],[12,70],[30,30],[72,25]];
+$("const").innerHTML = `<path d="M${pts.join("L")}Z"/>` +
+  pts.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="4" style="animation-delay:${i*.2}s"/>`).join("");
+
+// kado
+$("toGift").onclick = () => open_("s5");
+let taps = 0;
+$("gift").onclick = e => {
+  burst(e.clientX,e.clientY,10);
+  $("gift").style.scale = 1 + ++taps * .15;
+  if (taps < 3) { $("giftTitle").textContent = `${3-taps} kali lagi!`; return; }
+  $("gift").classList.add("hide");
+  $("giftTitle").textContent = "Happy Mensive 🎉";
+  $("letter").textContent = SURAT;
+  $("letter").classList.remove("hide");
+  for (let i=0;i<10;i++) setTimeout(() => burst(Math.random()*innerWidth, Math.random()*innerHeight*.8), i*200);
+};
+</script>
+</body>
+</html>
